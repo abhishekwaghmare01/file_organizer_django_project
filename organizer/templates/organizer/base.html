@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}File Organizer{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'organizer/style.css' %}">
+</head>
+<body>
+<header class="topbar"><div class="nav"><a class="brand" href="{% url 'home' %}">File Organizer</a><span>Simple file management</span></div></header>
+<main class="container">
+  {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>File Organizer · Python + Django + HTML + CSS</footer>
+</body>
+</html>

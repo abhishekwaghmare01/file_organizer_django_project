@@ -1,0 +1,53 @@
+{% extends 'organizer/base.html' %}
+{% block title %}File Organizer - Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">KEEP YOUR FOLDERS CLEAN</p>
+  <h1>Organize your files easily.</h1>
+  <p class="subtitle">Enter a folder path and sort files into categories with one click.</p>
+</section>
+
+<section class="panel">
+  <h2>Select source folder</h2>
+  <p class="help">Enter the full folder path on the computer where this Django project is running.</p>
+  <form method="post" class="organize-form">
+    {% csrf_token %}
+    <label for="folder_path">Folder path</label>
+    <input id="folder_path" type="text" name="folder_path" value="{{ folder_path }}" placeholder="C:\Users\YourName\Downloads\OrganizerTest" required>
+    <div class="actions">
+      <button class="button preview" type="submit" name="action" value="preview">Preview Files</button>
+      <button class="button organize" type="submit" name="action" value="organize" onclick="return confirm('This will move files into category folders. Have you checked the preview?')">Organize Files</button>
+    </div>
+  </form>
+  <p class="note"><strong>Tip:</strong> Always click Preview Files first. Preview does not move anything.</p>
+</section>
+
+<section class="categories">
+  <h2>File categories</h2>
+  <div class="category-grid">
+    <div class="category"><span>🖼️</span><b>Images</b><small>JPG, PNG, GIF</small></div>
+    <div class="category"><span>📄</span><b>Documents</b><small>PDF, DOCX, TXT</small></div>
+    <div class="category"><span>🎬</span><b>Videos</b><small>MP4, MOV, AVI</small></div>
+    <div class="category"><span>🎵</span><b>Music</b><small>MP3, WAV, FLAC</small></div>
+    <div class="category"><span>💻</span><b>Code</b><small>PY, JS, HTML</small></div>
+    <div class="category"><span>📦</span><b>Others</b><small>Other file types</small></div>
+  </div>
+</section>
+
+{% if counts %}
+<section class="panel results">
+  <h2>Organizer report</h2>
+  <div class="stats">
+    <div><span>Moved</span><strong>{{ counts.moved }}</strong></div>
+    <div><span>Preview files</span><strong>{{ counts.planned }}</strong></div>
+    <div><span>Skipped</span><strong>{{ counts.skipped }}</strong></div>
+    <div><span>Failed</span><strong>{{ counts.failed }}</strong></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>File name</th><th>Category</th><th>New name</th><th>Status</th></tr></thead>
+    <tbody>{% for item in results %}<tr><td>{{ item.name }}</td><td>{{ item.category }}</td><td>{{ item.target }}</td><td><span class="status">{{ item.status }}</span></td></tr>{% empty %}<tr><td colspan="4">No files found in this folder.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="log-path"><strong>Log file:</strong> {{ log_file }}</p>
+</section>
+{% endif %}
+{% endblock %}
